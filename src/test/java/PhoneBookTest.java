@@ -64,4 +64,25 @@ public class PhoneBookTest {
 
         assertNull(phoneBook.findByName("Кирилл"));
     }
+
+    @Test
+    public void testPrintAllNamesShouldReturnNamesInAlphabeticalOrder() {
+
+        phoneBook.add("Маша", "1234");
+        phoneBook.add("Эля", "0000");
+        phoneBook.add("Аня", "1111");
+        phoneBook.add("Андрей", "3333");
+
+        String result = phoneBook.printAllNames();
+
+        assertEquals("Андрей Аня Маша Эля", phoneBook.printAllNames());
+    }
+
+    @Test
+    public void testPrintAllNamesWithEmptyBookShouldReturnEmptyString() {
+
+        String result = phoneBook.printAllNames();
+
+        assertTrue(result.isEmpty());
+    }
 }

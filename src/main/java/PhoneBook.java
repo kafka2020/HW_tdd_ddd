@@ -1,5 +1,6 @@
 import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeMap;
 
 public class PhoneBook {
 
@@ -7,7 +8,7 @@ public class PhoneBook {
     private Map<String, String> numberToName;
 
     public PhoneBook() {
-        nameToNumber = new HashMap<>();
+        nameToNumber = new TreeMap<>();
         numberToName = new HashMap<>();
     }
 
@@ -28,6 +29,6 @@ public class PhoneBook {
     }
 
     public String printAllNames() {
-        return null;
+        return String.join(" ", nameToNumber.keySet());
     }
 }

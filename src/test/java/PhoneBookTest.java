@@ -1,11 +1,18 @@
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class PhoneBookTest {
 
+    private PhoneBook phoneBook;
+
+    @BeforeEach
+    void setUp() {
+        phoneBook = new PhoneBook();
+    }
+
     @Test
     public void testAddShouldReturnCorrectCount() {
-        PhoneBook phoneBook = new PhoneBook();
 
         assertEquals(1, phoneBook.add("Маша", "1234"));
         assertEquals(2, phoneBook.add("Иван", "0000"));
@@ -15,7 +22,6 @@ public class PhoneBookTest {
 
     @Test
     public void testAddWithDuplicateNameShouldNotIncreaseCount() {
-        PhoneBook phoneBook = new PhoneBook();
 
         int firstAdd = phoneBook.add("Вася", "2222");
         int secondAdd = phoneBook.add("Вася", "4444");

@@ -1,6 +1,18 @@
+import java.util.HashMap;
+import java.util.Map;
+
 public class PhoneBook {
 
+    private Map<String, String> nameToNumber;
+
+    public PhoneBook() {
+        nameToNumber = new HashMap<>();
+    }
+
     public int add(String name, String number) {
-        return 0;
+        if (!nameToNumber.containsKey(name)) {
+            nameToNumber.put(name, number);
+        }
+        return nameToNumber.size();
     }
 }

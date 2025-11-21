@@ -46,4 +46,22 @@ public class PhoneBookTest {
 
         assertNull(phoneBook.findByNumber("1234"));
     }
+
+    @Test
+    public void testFindByNameShouldReturnCorrectNumber() {
+
+        phoneBook.add("Маша", "1234");
+        phoneBook.add("Иван", "0000");
+
+
+        assertEquals("1234", phoneBook.findByName("Маша"));
+        assertEquals("0000", phoneBook.findByName("Иван"));
+        assertNull(phoneBook.findByName("Джордж"));
+    }
+
+    @Test
+    public void testFindByNameWithEmptyBookShouldReturnNull() {
+
+        assertNull(phoneBook.findByName("Кирилл"));
+    }
 }
